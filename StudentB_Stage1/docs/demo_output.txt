@@ -1,0 +1,67 @@
+=== 1. Normal operation ===
+  degree = 3
+  P(1) = 0, P'(1) = 6
+  Newton from 1.2: 1
+  solveInRange([-5, 5], step 0.5):
+  roots (3): -2 1 3
+
+=== 2. Error scenarios ===
+
+--- 1) zero leading coefficient after degree normalization ---
+  [DegeneratePolynomialException] Degenerate polynomial: leading coefficient is zero after degree normalization (3 coefficients -> 1, required degree >= 1)
+    original=3 effective=1
+
+--- 2) invalid tolerance (tol = 0) ---
+  [std::invalid_argument] Tolerance must be a positive finite number, got 0.000000
+
+--- 3) zero derivative in Newton method ---
+  [ZeroDerivativeException] Zero derivative in Newton method at x = 0.000000 (iteration 0)
+    x=0 iteration=0
+
+--- 4) no convergence (x^2 + 1 has no real roots) ---
+  [ConvergenceException] Newton method did not converge from x0 = 0.500000 in 100 iterations (last x = -1.893836, |P(x)| = 1.061406)
+    x0=0.5 iterations=100 residual=1.061406002
+
+--- 5) NaN in coefficients ---
+  [InvalidCoefficientException] Invalid coefficient: coeffs[1] = nan (must be finite)
+    index=1 value=nan
+
+--- 5b) Inf initial guess ---
+  [std::domain_error] Initial guess x0 must be finite, got inf
+
+--- 6) overflow while evaluating ---
+  [std::overflow_error] evaluate: result is not a finite number (overflow)
+
+--- 7) root index out of range ---
+  [std::out_of_range] Root index 7 is out of range [0, 3)
+
+--- 8) invalid search interval ---
+  [std::invalid_argument] Invalid search interval [5.000000, -5.000000]
+
+--- 9) empty coefficient set ---
+  [std::invalid_argument] Coefficient set is empty
+
+=== 3. Stack unwinding (3-level call chain) ===
+[ENTER] main_try_block
+[ENTER] level1_report
+[ENTER] level2_solve
+[ENTER] level2_try_block
+[ENTER] level3_newton
+  level3: Newton method from x0 = 0
+[EXIT ] level3_newton
+[EXIT ] level2_try_block
+  [LOG level2] caught: Zero derivative in Newton method at x = 0.000000 (iteration 0)
+  [LOG level2] degree = 2, tol = 1e-09, rethrowing...
+[EXIT ] level2_solve
+[EXIT ] level1_report
+[EXIT ] main_try_block
+  [MAIN] caught ZeroDerivativeException: Zero derivative in Newton method at x = 0.000000 (iteration 0)
+  Program continues normally.
+
+=== 4. Strong guarantee: solveFromGuesses ===
+Before:
+  roots (2): -2 2
+  [ZeroDerivativeException] Zero derivative in Newton method at x = 0.000000 (iteration 0)
+After failed solveFromGuesses:
+  roots (2): -2 2
+  invariants hold: true

@@ -1,0 +1,110 @@
+Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+[==========] Running 40 tests from 8 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from LibraryFunctions
+[ RUN      ] LibraryFunctions.EvaluateUsesHorner
+[       OK ] LibraryFunctions.EvaluateUsesHorner (0 ms)
+[ RUN      ] LibraryFunctions.DerivativeIsCorrect
+[       OK ] LibraryFunctions.DerivativeIsCorrect (0 ms)
+[ RUN      ] LibraryFunctions.NewtonFindsRoots
+[       OK ] LibraryFunctions.NewtonFindsRoots (0 ms)
+[ RUN      ] LibraryFunctions.FindRootsReturnsSortedRoots
+[       OK ] LibraryFunctions.FindRootsReturnsSortedRoots (0 ms)
+[ RUN      ] LibraryFunctions.NormalizedSizeDropsZeroLeadingCoefficients
+[       OK ] LibraryFunctions.NormalizedSizeDropsZeroLeadingCoefficients (0 ms)
+[----------] 5 tests from LibraryFunctions (0 ms total)
+
+[----------] 3 tests from PolynomialEquationTest
+[ RUN      ] PolynomialEquationTest.ConstructorNormalizesDegree
+[       OK ] PolynomialEquationTest.ConstructorNormalizesDegree (0 ms)
+[ RUN      ] PolynomialEquationTest.SolveInRangeAndFromGuesses
+[       OK ] PolynomialEquationTest.SolveInRangeAndFromGuesses (0 ms)
+[ RUN      ] PolynomialEquationTest.ModifiersWorkOnSuccess
+[       OK ] PolynomialEquationTest.ModifiersWorkOnSuccess (0 ms)
+[----------] 3 tests from PolynomialEquationTest (0 ms total)
+
+[----------] 9 tests from ErrorScenarios
+[ RUN      ] ErrorScenarios.ZeroLeadingCoefficientAfterNormalization
+[       OK ] ErrorScenarios.ZeroLeadingCoefficientAfterNormalization (0 ms)
+[ RUN      ] ErrorScenarios.InvalidTolerance
+[       OK ] ErrorScenarios.InvalidTolerance (0 ms)
+[ RUN      ] ErrorScenarios.ZeroDerivativeInNewton
+[       OK ] ErrorScenarios.ZeroDerivativeInNewton (0 ms)
+[ RUN      ] ErrorScenarios.NoConvergence
+[       OK ] ErrorScenarios.NoConvergence (0 ms)
+[ RUN      ] ErrorScenarios.NonFiniteValues
+[       OK ] ErrorScenarios.NonFiniteValues (0 ms)
+[ RUN      ] ErrorScenarios.Overflow
+[       OK ] ErrorScenarios.Overflow (0 ms)
+[ RUN      ] ErrorScenarios.IndexOutOfRange
+[       OK ] ErrorScenarios.IndexOutOfRange (0 ms)
+[ RUN      ] ErrorScenarios.InvalidSearchParameters
+[       OK ] ErrorScenarios.InvalidSearchParameters (0 ms)
+[ RUN      ] ErrorScenarios.OutputBufferTooSmall
+[       OK ] ErrorScenarios.OutputBufferTooSmall (0 ms)
+[----------] 9 tests from ErrorScenarios (0 ms total)
+
+[----------] 3 tests from ExceptionDiagnostics
+[ RUN      ] ExceptionDiagnostics.InvalidCoefficientCarriesIndexAndValue
+[       OK ] ExceptionDiagnostics.InvalidCoefficientCarriesIndexAndValue (0 ms)
+[ RUN      ] ExceptionDiagnostics.DegenerateCarriesSizes
+[       OK ] ExceptionDiagnostics.DegenerateCarriesSizes (0 ms)
+[ RUN      ] ExceptionDiagnostics.ZeroDerivativeAndConvergenceCarryState
+[       OK ] ExceptionDiagnostics.ZeroDerivativeAndConvergenceCarryState (0 ms)
+[----------] 3 tests from ExceptionDiagnostics (0 ms total)
+
+[----------] 6 tests from BoundaryValues
+[ RUN      ] BoundaryValues.ZeroCoefficientThreshold
+[       OK ] BoundaryValues.ZeroCoefficientThreshold (0 ms)
+[ RUN      ] BoundaryValues.MinimalDegreeIsLinear
+[       OK ] BoundaryValues.MinimalDegreeIsLinear (0 ms)
+[ RUN      ] BoundaryValues.IterationLimits
+[       OK ] BoundaryValues.IterationLimits (0 ms)
+[ RUN      ] BoundaryValues.RootAtSearchIntervalEdge
+[       OK ] BoundaryValues.RootAtSearchIntervalEdge (0 ms)
+[ RUN      ] BoundaryValues.StartingExactlyAtRoot
+[       OK ] BoundaryValues.StartingExactlyAtRoot (0 ms)
+[ RUN      ] BoundaryValues.ScanSkipsBadStartingPoints
+[       OK ] BoundaryValues.ScanSkipsBadStartingPoints (0 ms)
+[----------] 6 tests from BoundaryValues (0 ms total)
+
+[----------] 6 tests from Invariants
+[ RUN      ] Invariants.HoldAfterEveryOperation
+[       OK ] Invariants.HoldAfterEveryOperation (0 ms)
+[ RUN      ] Invariants.RootsAreSortedAndUnique
+[       OK ] Invariants.RootsAreSortedAndUnique (0 ms)
+[ RUN      ] Invariants.ChangingCoefficientsInvalidatesRoots
+[       OK ] Invariants.ChangingCoefficientsInvalidatesRoots (0 ms)
+[ RUN      ] Invariants.CannotZeroTheLeadingCoefficient
+[       OK ] Invariants.CannotZeroTheLeadingCoefficient (0 ms)
+[ RUN      ] Invariants.CopyAndMoveKeepValidState
+[       OK ] Invariants.CopyAndMoveKeepValidState (0 ms)
+[ RUN      ] Invariants.NoexceptSpecifications
+[       OK ] Invariants.NoexceptSpecifications (0 ms)
+[----------] 6 tests from Invariants (0 ms total)
+
+[----------] 7 tests from StrongGuarantee
+[ RUN      ] StrongGuarantee.SolveFromGuessesZeroDerivativeKeepsRoots
+[       OK ] StrongGuarantee.SolveFromGuessesZeroDerivativeKeepsRoots (0 ms)
+[ RUN      ] StrongGuarantee.SolveFromGuessesNoConvergenceKeepsRoots
+[       OK ] StrongGuarantee.SolveFromGuessesNoConvergenceKeepsRoots (0 ms)
+[ RUN      ] StrongGuarantee.SolveFromGuessesInvalidGuessKeepsRoots
+[       OK ] StrongGuarantee.SolveFromGuessesInvalidGuessKeepsRoots (0 ms)
+[ RUN      ] StrongGuarantee.SolveInRangeFailureKeepsRoots
+[       OK ] StrongGuarantee.SolveInRangeFailureKeepsRoots (0 ms)
+[ RUN      ] StrongGuarantee.SetCoefficientsFailureKeepsState
+[       OK ] StrongGuarantee.SetCoefficientsFailureKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.SetParametersFailureKeepsState
+[       OK ] StrongGuarantee.SetParametersFailureKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.FindRootsKeepsOutputBufferOnFailure
+[       OK ] StrongGuarantee.FindRootsKeepsOutputBufferOnFailure (0 ms)
+[----------] 7 tests from StrongGuarantee (0 ms total)
+
+[----------] 1 test from StackUnwinding
+[ RUN      ] StackUnwinding.DestructorsRunInReverseOrderAndTypeIsPreserved
+[       OK ] StackUnwinding.DestructorsRunInReverseOrderAndTypeIsPreserved (0 ms)
+[----------] 1 test from StackUnwinding (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 40 tests from 8 test suites ran. (0 ms total)
+[  PASSED  ] 40 tests.
